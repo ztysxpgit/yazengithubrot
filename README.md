@@ -3,6 +3,8 @@
 ZTYS is a bilingual Arabic/English, responsive compatibility and safe recovery guide for Android, HarmonyOS, and iOS devices.
 
 The site:
+- can be installed from supported mobile browsers as a Progressive Web App (PWA);
+- caches the core guide for offline use after the first visit;
 - supports dark and light themes;
 - includes searchable model checks;
 - covers ColorOS, HyperOS, PixelOS, One UI, MagicOS, HarmonyOS, iOS, HiOS, XOS, and Android One;
@@ -19,9 +21,6 @@ python3 -m http.server 8000
 
 ## GitHub Pages
 
-This repository is ready for GitHub Pages:
+After Pages is enabled for the repository, the workflow deploys pushes to `main`.
 
-1. Open **Settings → Pages**.
-2. Choose **Deploy from a branch**.
-3. Select `main` and `/ (root)`.
-4. Save.
+Install on Android from the browser menu using **Install app** or **Add to Home screen**. On iPhone or iPad, use **Share → Add to Home Screen**.

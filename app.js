@@ -40,6 +40,9 @@ const translations = {
     step4Text: "تأكد من توفر الروم الأصلي وأداة التحديث وخيار إلغاء القفل إن كان مدعومًا.",
     footerText: "معلومات عامة وليست تعليمات للتجاوز أو الاختراق.",
     understood: "فهمت",
+    installSite: "تثبيت الموقع",
+    installTitle: "تثبيت ZTYS",
+    installInstructions: "على Android: اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح. على iPhone أو iPad: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».",
     systemsCount: (n) => `${n} أنظمة`,
     dialogSearchTitle: "نحتاج إلى المزيد من التفاصيل",
     dialogSearchText: "أدخل اسم الموديل، ورمز المنطقة، وإصدار النظام قبل البحث. لا توجد قائمة شاملة أو ضمان نجاح لموديل غير موثق.",
@@ -89,6 +92,9 @@ const translations = {
     step4Text: "Confirm stock firmware, update software, and unlock availability.",
     footerText: "General information, not instructions for bypass or exploitation.",
     understood: "Got it",
+    installSite: "Install site",
+    installTitle: "Install ZTYS",
+    installInstructions: "On Android, choose “Install app” or “Add to Home screen” from your browser menu. On iPhone or iPad, tap Share, then “Add to Home Screen”.",
     systemsCount: (n) => `${n} systems`,
     dialogSearchTitle: "More details needed",
     dialogSearchText: "Enter the exact model, region, and software version. There is no universal guarantee for an undocumented model.",
@@ -115,6 +121,7 @@ const systems = [
 let language = localStorage.getItem("ztys-language") || "ar";
 let theme = localStorage.getItem("ztys-theme") || "dark";
 let activeFilter = "all";
+let installPrompt;
 
 const systemGrid = document.getElementById("systemGrid");
 const compatibilityRows = document.getElementById("compatibilityRows");
@@ -275,11 +282,39 @@ document.getElementById("safetyButton").addEventListener("click", () => {
   showDialog(translations[language].dialogSafetyTitle, translations[language].dialogSafetyText);
 });
 
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+});
+
+document.getElementById("installButton").addEventListener("click", async () => {
+  if (!installPrompt) {
+    showDialog(translations[language].installTitle, translations[language].installInstructions);
+    return;
+  }
+
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = undefined;
+});
+
+window.addEventListener("appinstalled", () => {
+  document.getElementById("installButton").hidden = true;
+});
+
 document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
 document.getElementById("dialogAction").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.error("Service worker registration failed:", error);
+    });
+  });
+}
 
 applyTheme();
 applyLanguage();
