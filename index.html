@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta
+      name="description"
+      content="ZTYS GitHub Root — دليل ثنائي اللغة لفحص توافق الهواتف والأنظمة والطرق الآمنة للاسترداد."
+    />
+    <title>ZTYS GitHub Root</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ZTYS GitHub Root home">
+        <span class="brand-mark" aria-hidden="true">ZT</span>
+        <span>
+          <strong>ZTYS</strong>
+          <small data-i18n="brandSubtitle">دليل التوافق الآمن</small>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Main navigation">
+        <button class="icon-button" id="languageButton" type="button" aria-label="Switch language">
+          <span id="languageLabel">EN</span>
+        </button>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Switch theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span data-i18n="eyebrow">قاعدة معرفة مسؤولة للأجهزة والأنظمة</span>
+          </div>
+          <h1><span data-i18n="heroTitle1">اعرف إمكانات جهازك</span><br /><em data-i18n="heroTitle2">قبل اتخاذ أي خطوة.</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            تحقق من النظام والمعالج والموديل، وتعرّف على مستوى الدعم الرسمي واستعادة النظام الأصلي بأمان.
+          </p>
+
+          <form class="search-card" id="compatibilityForm">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+              </svg>
+              <label class="sr-only" for="deviceSearch" data-i18n="searchLabel">ابحث عن موديل الهاتف</label>
+              <input id="deviceSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="اسم الموديل، مثل: Galaxy S24 أو iPhone 15" />
+            </div>
+            <button class="primary-button" type="submit" data-i18n="checkCompatibility">فحص التوافق</button>
+          </form>
+
+          <div class="quick-actions" aria-label="Quick filters">
+            <button type="button" class="filter-chip active" data-filter="all" data-i18n="allSystems">كل الأنظمة</button>
+            <button type="button" class="filter-chip" data-filter="android" data-i18n="androidSystems">أنظمة Android</button>
+            <button type="button" class="filter-chip" data-filter="ios">iOS</button>
+            <button type="button" class="filter-chip" data-filter="harmony">HarmonyOS</button>
+          </div>
+        </div>
+
+        <div class="device-visual" aria-label="Phone compatibility preview">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="phone">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="screen-top">
+                <span>12:48</span>
+                <div class="signal-bars"><i></i><i></i><i></i></div>
+              </div>
+              <div class="compat-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <span>ZT</span>
+              </div>
+              <strong data-i18n="deviceReady">جاهز للفحص</strong>
+              <small data-i18n="modelFirst">أدخل الموديل أولاً</small>
+            </div>
+          </div>
+          <div class="floating-card card-one">
+            <span class="mini-icon">✓</span>
+            <div><strong data-i18n="verified">معلومات موثقة</strong><small data-i18n="sourceCheck">فحص المصدر الرسمي</small></div>
+          </div>
+          <div class="floating-card card-two">
+            <span class="mini-icon shield">◎</span>
+            <div><strong data-i18n="safeRecovery">استرداد آمن</strong><small data-i18n="backupFirst">النسخ الاحتياطي أولاً</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="systems">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker" data-i18n="supportedSystems">الأنظمة المدعومة</span>
+            <h2 data-i18n="systemsTitle">اختر نظام الجهاز</h2>
+          </div>
+          <span class="catalog-count" id="catalogCount">10 أنظمة</span>
+        </div>
+        <div class="system-grid" id="systemGrid"></div>
+      </section>
+
+      <section class="section matrix-section" id="compatibility">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker" data-i18n="compatibilityLibrary">مكتبة التوافق</span>
+            <h2 data-i18n="compatibilityTitle">مستوى الدعم حسب العائلة</h2>
+          </div>
+        </div>
+        <div class="matrix-wrap">
+          <table class="compatibility-table">
+            <thead>
+              <tr>
+                <th data-i18n="system">النظام</th>
+                <th data-i18n="processor">المعالج</th>
+                <th data-i18n="unlockPolicy">سياسة فتح القفل</th>
+                <th data-i18n="recovery">الاسترداد</th>
+              </tr>
+            </thead>
+            <tbody id="compatibilityRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section safety-section">
+        <div class="safety-card">
+          <div class="safety-icon" aria-hidden="true">!</div>
+          <div>
+            <span class="section-kicker" data-i18n="beforeYouStart">قبل البدء</span>
+            <h2 data-i18n="safetyTitle">لا توجد طريقة واحدة تعمل لكل هاتف</h2>
+            <p data-i18n="safetyText">
+              تعتمد النتيجة على الموديل والمنطقة وإصدار النظام وحالة Bootloader وضمان مكافحة الرجوع. النسخ الاحتياطي مطلوب، ولا نقدم أدوات لتجاوز حماية المُصنّع أو الكسر عن بُعد.
+            </p>
+          </div>
+          <button class="outline-button" id="safetyButton" type="button" data-i18n="viewChecklist">عرض قائمة السلامة</button>
+        </div>
+      </section>
+
+      <section class="section guide-section" id="guide">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker" data-i18n="safePath">مسار آمن</span>
+            <h2 data-i18n="guideTitle">خطوات موصى بها</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article><span>01</span><h3 data-i18n="step1Title">تحقق بدقة</h3><p data-i18n="step1Text">سجّل الموديل ورمز المنطقة وإصدار النظام ورقم البناء والمعالج.</p></article>
+          <article><span>02</span><h3 data-i18n="step2Title">انسخ البيانات</h3><p data-i18n="step2Text">اعمل نسخة احتياطية كاملة وتحقق من حسابات الجهاز ومفاتيح الاستعادة.</p></article>
+          <article><span>03</span><h3 data-i18n="step3Title">اتبع المصدر الرسمي</h3><p data-i18n="step3Text">استخدم أدوات المُصنّع الرسمية فقط وتجنب الملفات غير الموثقة أو الأدوات عن بُعد.</p></article>
+          <article><span>04</span><h3 data-i18n="step4Title">جهّز الاسترداد</h3><p data-i18n="step4Text">تأكد من توفر الروم الأصلي وأداة التحديث وخيار إلغاء القفل إن كان مدعومًا.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true">ZT</span>
+        <span><strong>ZTYS</strong><small data-i18n="brandSubtitle">دليل التوافق الآمن</small></span>
+      </a>
+      <p data-i18n="footerText">معلومات عامة وليست تعليمات للتجاوز أو الاختراق.</p>
+    </footer>
+
+    <dialog id="resultDialog">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Close">×</button>
+      <div class="dialog-icon" aria-hidden="true">ZT</div>
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <button class="primary-button dialog-action" id="dialogAction" type="button" data-i18n="understood">فهمت</button>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
